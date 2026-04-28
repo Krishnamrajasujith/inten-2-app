@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{% if product %}Edit{% else %}Add{% endif %} Product</h2>
+    <form method="POST">
+        <input type="text" name="name" class="form-control mb-3" placeholder="Product Name" value="{{ product.name if product else '' }}" required>
+        <input type="text" name="category" class="form-control mb-3" placeholder="Category" value="{{ product.category if product else '' }}" required>
+        <input type="number" step="0.01" name="price" class="form-control mb-3" placeholder="Price" value="{{ product.price if product else '' }}" required>
+        <input type="number" name="quantity" class="form-control mb-3" placeholder="Quantity" value="{{ product.quantity if product else '' }}" required>
+        <input type="text" name="supplier" class="form-control mb-3" placeholder="Supplier" value="{{ product.supplier if product else '' }}" required>
+        <button class="btn btn-success">Save Product</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Reports</h2>
+
+    <div class="card p-4 shadow mb-4">
+        <h4>Stock Report</h4>
+        <ul>
+            {% for product in products %}
+            <li>{{ product.name }} - {{ product.quantity }} units</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card p-4 shadow">
+        <h4>Sales Report</h4>
+        <ul>
+            {% for sale in sales %}
+            <li>{{ sale.product_name }} - {{ sale.quantity_sold }} sold - ₹{{ sale.total_price }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

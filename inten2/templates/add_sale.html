@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Record Sale</h2>
+    <form method="POST">
+        <select name="product_id" class="form-control mb-3" required>
+            <option value="">Select Product</option>
+            {% for product in products %}
+            <option value="{{ product.id }}">{{ product.name }} (Stock: {{ product.quantity }})</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="quantity_sold" class="form-control mb-3" placeholder="Quantity Sold" required>
+
+        <button class="btn btn-success">Record Sale</button>
+    </form>
+</div>
+{% endblock %}
